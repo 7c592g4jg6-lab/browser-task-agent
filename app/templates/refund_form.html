@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}申请退款{% endblock %}
+
+{% block content %}
+<div class="card">
+  <p class="muted">退款申请 / {{ order.id }}</p>
+  <h2>{{ order.customer_name }}</h2>
+
+  {% if error %}
+  <div class="notice error">{{ error }}</div>
+  {% endif %}
+
+  <table>
+    <tr>
+      <th>订单金额</th>
+      <td>¥{{ "%.2f"|format(order.amount) }}</td>
+    </tr>
+    <tr>
+      <th>当前状态</th>
+      <td>{{ order.status }}</td>
+    </tr>
+  </table>
+
+  <form method="post" action="/refunds">
+    <input type="hidden" name="order_id" value="{{ order.id }}">
+    <input
+      type="hidden"
+      name="idempotency_key"
+      value="{{ idempotency_key }}"
+    >
+
+    <p>
+      <label for="reason">退款原因</label>
+      <textarea
+        id="reason"
+        name="reason"
+        rows="4"
+        required
+        placeholder="请输入退款原因"
+      ></textarea>
+    </p>
+
+    <div class="actions">
+      <a class="button" href="/orders/{{ order.id }}">返回</a>
+      <button type="submit">提交审批申请</button>
+    </div>
+  </form>
+
+  <p class="muted" style="margin-top: 18px;">
+    提交后只会创建待审批申请，不会立即退款。
+  </p>
+</div>
+{% endblock %}

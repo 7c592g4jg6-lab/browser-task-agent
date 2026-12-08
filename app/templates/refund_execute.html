@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}执行退款{% endblock %}
+
+{% block content %}
+<div class="card">
+  <p class="muted">人工审批已通过</p>
+  <h2>{{ refund.order_id }}</h2>
+
+  {% if error %}
+  <div class="notice error">{{ error }}</div>
+  {% endif %}
+
+  <table>
+    <tr>
+      <th>客户</th>
+      <td>{{ refund.customer_name }}</td>
+    </tr>
+    <tr>
+      <th>退款金额</th>
+      <td>¥{{ "%.2f"|format(refund.amount) }}</td>
+    </tr>
+    <tr>
+      <th>审批有效期</th>
+      <td>{{ refund.expires_at }}</td>
+    </tr>
+  </table>
+
+  <form method="post" action="/refunds/{{ refund.id }}/execute">
+    <p>
+      <label for="approval_token">一次性审批 Token</label>
+      <input
+        id="approval_token"
+        name="approval_token"
+        type="password"
+        required
+        autocomplete="off"
+      >
+    </p>
+
+    <div class="actions">
+      <a class="button" href="/refunds/{{ refund.id }}">取消</a>
+      <button class="danger" type="submit">确认执行退款</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

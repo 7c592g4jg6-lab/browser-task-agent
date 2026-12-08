@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}退款状态{% endblock %}
+
+{% block content %}
+<div class="card">
+  <p class="muted">退款申请 #{{ refund.id }}</p>
+  <h2>{{ refund.order_id }}</h2>
+
+  <table>
+    <tr>
+      <th>客户</th>
+      <td>{{ refund.customer_name }}</td>
+    </tr>
+    <tr>
+      <th>申请金额</th>
+      <td>¥{{ "%.2f"|format(refund.amount) }}</td>
+    </tr>
+    <tr>
+      <th>退款原因</th>
+      <td>{{ refund.reason }}</td>
+    </tr>
+    <tr>
+      <th>审批状态</th>
+      <td><span class="status">{{ refund.status }}</span></td>
+    </tr>
+  </table>
+
+  <div class="actions">
+    <a class="button" href="/orders/{{ refund.order_id }}">
+      返回订单
+    </a>
+  </div>
+
+  <p class="muted" style="margin-top: 18px;">
+    当前只创建了退款申请。人工审批通过后，执行页面才会出现。
+  </p>
+</div>
+{% endblock %}
+{% if refund.status == "approved" %}
+<a
+  class="button"
+  href="/refunds/{{ refund.id }}/execute"
+>
+  进入退款执行页面
+</a>
+{% endif %}

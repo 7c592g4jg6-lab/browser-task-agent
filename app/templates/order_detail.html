@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}订单详情{% endblock %}
+
+{% block content %}
+<div class="card">
+  <p class="muted">订单详情</p>
+  <h2>{{ order.id }}</h2>
+
+  <table>
+    <tr>
+      <th>客户名称</th>
+      <td>{{ order.customer_name }}</td>
+    </tr>
+    <tr>
+      <th>订单金额</th>
+      <td>¥{{ "%.2f"|format(order.amount) }}</td>
+    </tr>
+    <tr>
+      <th>已退款金额</th>
+      <td>¥{{ "%.2f"|format(order.refunded_amount) }}</td>
+    </tr>
+    <tr>
+      <th>订单状态</th>
+      <td><span class="status">{{ order.status }}</span></td>
+    </tr>
+    <tr>
+      <th>创建时间</th>
+      <td>{{ order.created_at }}</td>
+    </tr>
+  </table>
+
+  <div class="actions">
+    <a class="button" href="/">返回订单列表</a>
+
+    {% if order.status == "paid" %}
+    <a
+      class="button"
+      href="/refunds/new?order_id={{ order.id }}"
+    >
+      申请退款
+    </a>
+    {% endif %}
+  </div>
+
+  <p class="muted" style="margin-top: 20px;">
+    后端会根据订单状态、可退金额和单笔退款上限重新校验，
+    页面按钮本身不是权限控制。
+  </p>
+</div>
+{% endblock %}
